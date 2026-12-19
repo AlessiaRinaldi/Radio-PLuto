@@ -1,0 +1,34 @@
+PLUTO 6 GHz  |  Guida rapida per Windows  |  v1.0
+
+Estrai tutta la cartella in una posizione scrivibile sul PC. Non lanciarla
+dentro lo ZIP o dal disco USB della Pluto. Leggi documenti/Guida_Pluto_6GHz.pdf.
+
+Occorrono Python 3.10+ e il client OpenSSH. Nessun pacchetto pip.
+Connetti la porta micro-USB centrale al PC. Lascia TX e RX scollegati.
+Chiudi IIO Oscilloscope, MATLAB e gli altri programmi che usano la radio.
+
+AVVIA.cmd apre il menu. Non modifica nulla da solo.
+  9   Test offline facoltativi. Su Windows 5 test POSIX sono saltati.
+  1   Stato. Controlla modello, firmware, seriale e profilo attivo.
+  2   Backup. Copia altrove il file JSON e conserva l'originale in backup/.
+  5   Prova RX di riferimento a 4 frequenze sul profilo originale.
+  3   Estensione. Richiede conferma esplicita e puo chiedere piu accessi SSH.
+      Solo se compare SCRITTURA RILETTA, apri PowerShell e digita
+      ssh root@192.168.2.1 reboot
+      Attendi il ritorno della rete USB. Non staccare l'alimentazione.
+  4   Verifica del profilo attivo e dei tre parametri U-Boot.
+  5   Test RX esteso a 10 frequenze. Vedi risultati/*.html e *.csv.
+  6   Ripristino se desiderato. Dopo SCRITTURA RILETTA riavvia come sopra.
+  7   Confronto finale con il backup.
+
+In caso di errore durante una scrittura, non riavviare subito. Rileggi lo
+stato e consulta la guida. Nessuna trasmissione viene comandata dal progetto.
+Il test RX controlla i valori letti dal driver e non misura il segnale RF.
+Il profilo AD9364 non garantisce prestazioni fuori dalle specifiche AD9363.
+
+Da PowerShell nella cartella estratta:
+  py -3 pluto.py --help
+  py -3 pluto.py stato
+  py -3 -m unittest discover -s tests -v
+Se usi un IP diverso aggiungi --ip 192.168.3.1 (esempio) a ogni comando
+Python e adatta l'indirizzo SSH. Il menu usa sempre 192.168.2.1.

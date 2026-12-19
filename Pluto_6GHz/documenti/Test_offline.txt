@@ -1,0 +1,27 @@
+test_ambiente_incompleto (test_pluto.BancoSimulato.test_ambiente_incompleto) ... ok
+test_cambio_seriale (test_pluto.BancoSimulato.test_cambio_seriale) ... ok
+test_ciclo_completo (test_pluto.BancoSimulato.test_ciclo_completo) ... ok
+test_crc (test_pluto.BancoSimulato.test_crc) ... ok
+test_errore_scrittura (test_pluto.BancoSimulato.test_errore_scrittura) ... ok
+test_altra_scheda (test_pluto.Tests.test_altra_scheda) ... ok
+test_annulla (test_pluto.Tests.test_annulla) ... ok
+test_backup_diverso (test_pluto.Tests.test_backup_diverso) ... ok
+test_backup_identico (test_pluto.Tests.test_backup_identico) ... ok
+test_blocco_profili (test_pluto.Tests.test_blocco_profili) ... ok
+test_errori_driver (test_pluto.Tests.test_errori_driver) ... ok
+test_firmware_diverso (test_pluto.Tests.test_firmware_diverso) ... ok
+test_guardia_transizione (test_pluto.Tests.test_guardia_transizione) ... ok
+test_integrita (test_pluto.Tests.test_integrita) ... ok
+test_profilo_non_riavviato (test_pluto.Tests.test_profilo_non_riavviato) ... ok
+test_report (test_pluto.Tests.test_report) ... ok
+test_ripristina_parziale (test_pluto.Tests.test_ripristina_parziale) ... ok
+test_script_senza_tx (test_pluto.Tests.test_script_senza_tx) ... ok
+test_scrittura (test_pluto.Tests.test_scrittura) ... ok
+test_test_rx (test_pluto.Tests.test_test_rx) ... ok
+test_ssh_fallito (test_pluto.Trasporto.test_ssh_fallito) ... ok
+test_ssh_simulato (test_pluto.Trasporto.test_ssh_simulato) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.281s
+
+OK
