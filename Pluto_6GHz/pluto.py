@@ -20,7 +20,7 @@ STANDARD = ('ad9363', 'ad9363a')
 TARGET = dict(attr_name='compatible', attr_val='ad9364', compatible='ad9364')
 KEYS = tuple(TARGET)
 FREQ = (70, 100, 325, 1000, 2400, 3800, 4500, 5000, 5800, 6000)
-ACTIONS = ('stato', 'backup', 'estendi', 'verifica', 'test-rx', 'ripristina', 'confronta')
+ACTIONS = ('stato', 'backup', 'estendi', 'verifica', 'test-rx', 'ripristina', 'confronta', 'verifica-backup')
 AGENT = (ROOT / 'scheda.sh').read_text(encoding='ascii')
 class Stop(Exception):
     pass
@@ -93,9 +93,26 @@ def read_backup(root, s):
     check(isinstance(b,dict) and set(b)==set(snapshot(s)) and digest(b)==obj.get('sha256'),
           'Backup non integro. Recupera la copia originale.')
     original(b)
-    for k in ('serial','firmware','model','mode'):
+    for k in ('serial','firmware','mode'):
         check(b[k]==s[k],f'Backup incompatibile ({k}). Nessuna modifica.')
+    # Rev.B v0.37: hw_model cambia suffisso insieme al profilo software.
+    # Accettiamo solo la coppia osservata. Revisione e SoC restano identici.
+    observed_transition = (
+        b['model'] == 'Analog Devices PlutoSDR Rev.B (Z7010-AD9363A)'
+        and b['active'] == 'ad9363a'
+        and s['model'] == 'Analog Devices PlutoSDR Rev.B (Z7010-AD9364)'
+        and s['active'] == 'ad9364'
+    )
+    check(b['model']==s['model'] or observed_transition,
+          'Backup incompatibile (model). Nessuna modifica.')
     return b
+
+def restore_target(root,s):
+    validate(s)
+    b=read_backup(root,s)
+    for k in KEYS:
+        check(s[k] in (b[k],TARGET[k]),'Variabili modificate da altri. Stop.')
+    return env(b)
 
 def save_backup(root,s):
     original(s)
@@ -122,13 +139,11 @@ def guard(s):
 
 def change(host, root, s, restore, ask=input):
     validate(s)
-    b=read_backup(root,s)
     if restore:
-        target=env(b)
-        for k in KEYS:
-            check(s[k] in (b[k],TARGET[k]),'Variabili modificate da altri. Stop.')
+        target=restore_target(root,s)
         keyword='RIPRISTINA'
     else:
+        b=read_backup(root,s)
         target=TARGET
         keyword='ESTENDI'
     if env(s)==target:
@@ -212,6 +227,12 @@ def execute(name,host,root=ROOT):
             check(s['active']=='ad9364' and env(s)==TARGET,
                   'Profilo esteso del progetto non confermato. Controlla riavvio e variabili.')
             message='AD9364 attivo e tre variabili coerenti. Ora esegui test-rx.'
+        elif name=='verifica-backup':
+            # Usa le stesse condizioni del ripristino senza generare comandi di scrittura.
+            target=restore_target(root,s)
+            for k,v in target.items():
+                print('Backup',k,'=',v if v is not None else '(assente)')
+            message='Backup compatibile. Nessuna scrittura sulla Pluto.'
         elif name=='confronta':
             check(snapshot(s)==read_backup(root,s),'Profilo diverso dal backup iniziale.')
             message='Profilo e variabili coincidono con il backup.'

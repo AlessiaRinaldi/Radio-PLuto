@@ -1,0 +1,32 @@
+RADIO-PLUTO | Aggiornamento 1.1 per la cartella Pluto_6GHz v1.0
+
+Questo archivio contiene solo i file aggiornati e i nuovi test. Richiede
+la cartella originale completa (compresi scheda.sh e backup/).
+
+1. Estrai in una cartella temporanea. Se hai modificato pluto.py, conserva
+   una copia altrove e confronta le modifiche prima di sostituirlo.
+2. Copia il CONTENUTO di Pluto_6GHz nella tua Pluto_6GHz esistente.
+   Unisci le sottocartelle, senza cancellare o spostare i file esistenti.
+   Non creare Pluto_6GHz/Pluto_6GHz. Non toccare backup/ o risultati/.
+3. Nella PowerShell del progetto, accanto a pluto.py e scheda.sh, lancia
+   py -3 -m unittest discover -s tests -v
+   Sul progetto originale aggiornato sono previsti 30 test complessivi
+   (5 saltati su Windows). Le prove sono offline.
+4. Con la Pluto connessa, da PowerShell esegui
+   py -3 pluto.py verifica-backup
+   Questo comando, disponibile da terminale, esegue solo show_state sulla
+   scheda, legge il JSON esistente e produce un report HTML locale.
+   Esito atteso: OK Backup compatibile. Nessuna scrittura sulla Pluto.
+   Le tre variabili del BACKUP sono assenti anche se ora impostate in flash.
+   Non rilanciare backup, estendi o ripristina per questa verifica.
+
+Il controllo di compatibilita ammette la transizione osservata da Rev.B
+(Z7010-AD9363A) a Rev.B (Z7010-AD9364) solo con i profili corrispondenti.
+Conserva i controlli su seriale, firmware, modalita e integrita del backup.
+La verifica non dimostra l'esito di un ripristino fisico e non lo esegue.
+I test con identita simulata non sostituiscono il controllo sul tuo PC.
+Se il controllo fallisce conserva il JSON inalterato. Non riavviare la
+scheda per risolvere un problema di compatibilita del backup.
+
+documenti/Confronto_RX.md contiene una sintesi in inglese dei log forniti
+per il Project Course, senza seriale e senza percorsi personali.
